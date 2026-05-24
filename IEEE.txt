@@ -1,0 +1,185 @@
+Algoritma Site: IEEE Tarzi Yazilim Muhendisligi Raporu
+Tarih: 2026-05-22
+Surum: 1.0
+
+Ozet—Bu rapor, Algoritma Site web uygulamasinin gereksinimlerini, mimarisini, veri modelini, guvenlik yaklasimini, test stratejisini ve dagitim sureclerini IEEE rapor yapisina uygun olarak ozetler. Sistem; FastAPI tabanli bir backend, PostgreSQL veri tabani ve React tabanli bir frontend uzerinden algoritma iceriklerini sunar. Rol tabanli yetkilendirme, JWT ile kimlik dogrulama, yorum ve puanlama mekanizmalari bulunur.
+
+Anahtar Kelimeler—FastAPI, React, PostgreSQL, JWT, SQLAlchemy, Vite, rol tabanli erisim, yazilim mimarisi.
+
+I. GIRIS
+Algoritma Site, yazilim ve matematik odakli algoritma iceriklerini tek bir platformda toplayan, rol tabanli erisim ve kimlik dogrulama mekanizmalariyla desteklenen bir web uygulamasidir. Bu calismanin amaci; algoritma iceriklerine erisimi standartlastirmak, icerik kesfini arama ve siralama araclariyla kolaylastirmak ve etkilestim temelli bir puanlama modeliyle kullanici katilimini tesvik etmektir. Raporda, sistemin gereksinimleri, mimarisi, veri modeli, guvenlik yaklasimi ve dagitim bileşenleri IEEE tarzinda yapilandirilarak sunulmustur.
+
+II. PROBLEM TANIMI VE KAPSAM
+A. Problem Tanimi
+Algoritma iceriklerinin dağinik kaynaklarda bulunmasi, tutarli anlatim ve kod ornekleri ile erisim zorlugu olusturmaktadir. Proje, ortak ve duzenli bir algoritma kutuphanesi sunmayi hedefler.
+
+B. Kapsam
+- Algoritma listeleme, arama ve siralama
+- Algoritma detay sayfasi ve C++ kod ornekleri
+- Kullanici kayit/giris (JWT)
+- Yorum yapma ve AP (Algoritma Point) kurallari
+- Admin/moderator rol yonetimi ve algoritma yonetimi
+
+III. GEREKSINIMLER
+A. Fonksiyonel Gereksinimler
+1) Kullanici Kayit ve Giris
+- /auth/register ile yeni kullanici kaydi
+- /auth/login ile JWT token uretimi
+
+2) Algoritma Icerigi
+- /algorithms ile listeleme ve arama
+- /algorithms/{slug} ile detay goruntuleme
+- /algorithms/{slug}/view ve /copy ile AP kazanma
+
+3) Yorum
+- /algorithms/{slug}/comments ile yorum listeleme/ekleme
+
+4) Admin Islevleri
+- Kullanici ve moderator yonetimi
+- Algoritma ekleme/silme/guncelleme
+- Sistem istatistikleri
+
+B. Fonksiyonel Olmayan Gereksinimler
+- Guvenlik: JWT dogrulama, sifre hashing (bcrypt)
+- Performans: Algoritma listelemede sayfalama ve siralama
+- Tasinabilirlik: Docker Compose ile veritabani ayagi
+- Kullanilabilirlik: Iki adimli kayit formu, hata mesajlari
+
+IV. SISTEM MIMARISI
+A. Genel Mimari
+- Backend: FastAPI + SQLAlchemy
+- Frontend: React + Vite
+- Veri Tabani: PostgreSQL (Docker Compose ile)
+
+B. Katmanlar
+1) Sunum Katmani (Frontend)
+- React komponentleri ve sayfalari
+- API istemcisi (axios)
+
+2) Is Kurali Katmani (Backend)
+- FastAPI router’lari ve servis benzeri fonksiyonlar
+- Rol tabanli erisim (admin/moderator/user)
+
+3) Veri Katmani
+- SQLAlchemy modelleri
+- PostgreSQL uzerinden kalici veri
+
+V. VERI MODELI
+A. Temel Tablolar
+- users: rol, isim, email, hashed_password, ap_points
+- algorithms: slug, title, category, summary, description, cpp_code
+- comments: user_id, algorithm_id, content
+- user_algorithm_views: kullanici bazli goruntuleme kayitlari
+- user_code_copies: kullanici bazli kopyalama kayitlari
+- points_events: AP hareketleri
+
+B. Iliskiler
+- comments.algorithm_id -> algorithms.id
+- comments.user_id -> users.id
+- user_algorithm_views.algorithm_id -> algorithms.id
+- points_events.algorithm_id -> algorithms.id (opsiyonel)
+
+VI. API TASARIMI
+A. Kimlik Dogrulama
+- POST /api/auth/register
+- POST /api/auth/login
+
+B. Kullanici
+- GET /api/users/me
+- PATCH /api/users/me
+
+C. Algoritmalar
+- GET /api/algorithms?q=&sort=&limit=&offset=
+- GET /api/algorithms/{slug}
+- POST /api/algorithms/{slug}/view
+- POST /api/algorithms/{slug}/copy
+- GET /api/algorithms/{slug}/comments
+- POST /api/algorithms/{slug}/comments
+
+D. Admin
+- GET /api/admin/users
+- POST /api/admin/moderators
+- DELETE /api/admin/users/{id}
+- GET /api/admin/stats
+- POST /api/admin/algorithms
+- PATCH /api/admin/algorithms/{id}
+- DELETE /api/admin/algorithms/{id}
+
+VII. GUVENLIK
+- Sifreler bcrypt ile hash’lenir; plaintext sifre tutulmaz.
+- JWT ile token tabanli kimlik dogrulama kullanilir.
+- Rol tabanli erisim kontrolu admin/moderator icin uygulanir.
+- CORS ayarlari .env uzerinden duzenlenebilir.
+
+VIII. IS KURALLARI (AP MEKANIZMASI)
+- Goruntuleme ve kopyalama icin 24 saatlik limit kontrolu
+- AP puanlari: AP_VIEW_POINTS, AP_COPY_POINTS
+- Yorum yazma icin COMMENT_MIN_POINTS esigi
+
+IX. TEST VE DOGRULAMA
+- pytest ile backend testleri
+- Test DB olarak SQLite kullanilir
+- Ornek testler: kayit, login, invalid credentials
+
+X. KURULUM VE DAGITIM
+A. Veritabani
+- docker compose up -d (PostgreSQL 15)
+
+B. Backend
+- python -m venv .venv
+- pip install -r requirements.txt
+- uvicorn app.main:app --reload --port 8000
+
+C. Frontend
+- npm install
+- npm run dev (Vite)
+
+XI. KULLANIM SENARYOLARI
+1) Ziyaretci
+- Algoritma listesine erisir, detaylari goruntuler
+
+2) Kayitli Kullanici
+- Yorum yazar, AP kazanir
+
+3) Admin
+- Algoritma ekler/siler
+- Moderator atar, kullanicilari goruntuler
+
+XII. KISITLAR VE RISKLER
+- Silme islemlerinde bagli tablolarda FK baglari varsa ek islem gerekebilir.
+- Token yenileme/refresh mekanizmasi bulunmamaktadir.
+- Loglama ve izleme altyapisi kodda gorunmemektedir.
+
+XIII. SONUC VE GELECEK CALISMALAR
+Proje, algoritma icerigi icin temel bir platform saglar. Gelecek adimlar:
+- Silme islemlerinde cascade veya servis tabanli temizlik
+- Admin icin daha gelismis raporlama
+- Rate limiting ve audit log
+- Frontend icin erisebilirlik testleri
+
+Kaynaklar
+[1] Proje README ve kaynak kodu
+[2] FastAPI ve SQLAlchemy resmi dokumantasyonlari
+
+XIV. EK SINIRLAMALAR (ANALIZ)
+1) Kimlik Dogrulama ve Oturum
+- Sadece erisim tokeni vardir; refresh token ve token iptali bulunmaz.
+- Token gecerlilik suresi sabittir, kullanici bazli oturum yonetimi sinirlidir.
+
+2) Veri Butunlugu ve Silme
+- Algoritma silme islemlerinde bagli tablolar (yorum, goruntuleme, puan) nedeniyle manuel temizlik gerekebilir.
+- Silme kurallari uygulama katmaninda tam kapsanmamistir.
+
+3) Gozlemlenebilirlik
+- Uygulama icin merkezi loglama, izleme ve hata raporlama altyapisi tanimlanmamistir.
+
+4) Performans ve Olceklenebilirlik
+- Listeleme icin temel sayfalama var; gelismis onbellek, indeksleme stratejisi ve yuk testi yoktur.
+- API orani sinirlandirma (rate limiting) uygulanmamaktadir.
+
+5) Guvenlik ve Uyum
+- Parola politikasi uygulama katmaninda basit kural seti ile sinirlidir.
+- CORS, sadece ortam degiskenine bagli; ortamlar arasi politika ayrimi belirtilmemistir.
+
+6) Test Kapsami
+- Backend icin temel senaryolar testlenmistir; performans, yuk ve entegrasyon testleri bulunmamaktadir.

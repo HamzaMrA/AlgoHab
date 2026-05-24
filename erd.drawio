@@ -1,0 +1,63 @@
+<mxfile host="app.diagrams.net" modified="2026-05-23T00:00:00.000Z" agent="GitHub Copilot" version="22.0.8" type="device">
+  <diagram id="ERD" name="ERD">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="users" value="USERS&#xa;PK id&#xa;role&#xa;name&#xa;lastname&#xa;email&#xa;hashed_password&#xa;job&#xa;job_experience&#xa;gender&#xa;favorite_algorithm&#xa;ap_points&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="260" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="algorithms" value="ALGORITHMS&#xa;PK id&#xa;slug&#xa;title&#xa;category&#xa;summary&#xa;description&#xa;use_cases&#xa;pros_cons&#xa;cpp_code&#xa;image_key&#xa;view_count&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="280" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="comments" value="COMMENTS&#xa;PK id&#xa;FK user_id&#xa;FK algorithm_id&#xa;content&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="280" y="380" width="240" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user_algorithm_views" value="USER_ALGORITHM_VIEWS&#xa;PK id&#xa;FK user_id&#xa;FK algorithm_id&#xa;last_view_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5FF;strokeColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="380" width="240" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user_code_copies" value="USER_CODE_COPIES&#xa;PK id&#xa;FK user_id&#xa;last_copy_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5FF;strokeColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="560" width="240" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="points_events" value="POINTS_EVENTS&#xa;PK id&#xa;FK user_id&#xa;FK algorithm_id (nullable)&#xa;event_type&#xa;points&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5FF;strokeColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="520" y="380" width="260" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_users_comments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;" edge="1" parent="1" source="users" target="comments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_algorithms_comments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;" edge="1" parent="1" source="algorithms" target="comments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_users_views" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;" edge="1" parent="1" source="users" target="user_algorithm_views">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_algorithms_views" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;" edge="1" parent="1" source="algorithms" target="user_algorithm_views">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_users_copies" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;" edge="1" parent="1" source="users" target="user_code_copies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_users_points" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;" edge="1" parent="1" source="users" target="points_events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_algorithms_points" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;startArrow=block;" edge="1" parent="1" source="algorithms" target="points_events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
